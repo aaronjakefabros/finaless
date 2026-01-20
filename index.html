@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Raven's 4th Birthday & Baptism</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  
+  <style>
+    :root {
+      --royal-blue: #002366;
+      --gold: #d4af37;
+      --light-gold: #fcf4d9;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #000;
+      color: white;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Video/Gradient Background */
+    .bg-gradient-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(45deg, #001540 0%, #002366 50%, #001540 100%);
+      z-index: -2;
+    }
+
+    /* Sparkle Animation */
+    .sparkle {
+      position: fixed;
+      width: 100%; height: 100%;
+      background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    /* --- COVER PAGE --- */
+    #coverPage {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle, rgba(0,35,102,0.8) 0%, rgba(0,0,0,1) 100%);
+    }
+
+    .celebration-type {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      letter-spacing: 5px;
+      margin-bottom: 10px;
+    }
+
+    .main-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 5rem);
+      font-weight: 900;
+      background: linear-gradient(to bottom, #ffffff 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .envelope-box {
+      width: 150px;
+      height: 100px;
+      background: var(--gold);
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+      transition: 0.5s;
+    }
+    .envelope-box:hover {
+      transform: scale(1.1) translateY(-10px);
+      box-shadow: 0 0 50px rgba(212, 175, 55, 0.6);
+    }
+
+    /* --- MAIN CARD --- */
+    #invitationContent {
+      display: none;
+      padding: 50px 0;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: #1a1a1a;
+      border-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+      max-width: 850px;
+      margin: 0 auto;
+      border: 8px solid var(--gold);
+    }
+
+    /* PINALAKING PICTURE SECTION */
+    .hero-image-container {
+      position: relative;
+      height: 450px;
+      background: var(--royal-blue);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .child-photo {
+      width: 350px; /* Mas pinalaki pa */
+      height: 350px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 10px solid white;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      z-index: 2;
+      animation: zoom-in-out 10s infinite alternate;
+    }
+
+    @keyframes zoom-in-out {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    .event-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      color: var(--royal-blue);
+      margin-top: 30px;
+      font-weight: 900;
+    }
+
+    .double-tag {
+      background: var(--gold);
+      color: black;
+      padding: 5px 25px;
+      border-radius: 50px;
+      font-weight: 800;
+      display: inline-block;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .info-card {
+      background: #f8faff;
+      border-radius: 20px;
+      padding: 25px;
+      border-bottom: 5px solid var(--royal-blue);
+      height: 100%;
+      transition: 0.3s;
+    }
+    .info-card:hover {
+      transform: translateY(-10px);
+      background: white;
+    }
+
+    /* Godparents Section */
+    .gp-section {
+      background: var(--royal-blue);
+      color: white;
+      border-radius: 40px;
+      padding: 40px 20px;
+      margin: 40px 20px;
+    }
+
+    .gp-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .gp-list {
+      columns: 2;
+      list-style: none;
+      padding: 0;
+    }
+
+    .gp-name {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      font-size: 0.95rem;
+      break-inside: avoid;
+    }
+
+    .rsvp-btn {
+      background: linear-gradient(135deg, var(--gold), var(--royal-blue));
+      color: white;
+      padding: 18px 50px;
+      border-radius: 50px;
+      font-weight: 900;
+      border: none;
+      letter-spacing: 2px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: 0.4s;
+    }
+    .rsvp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    @media (max-width: 576px) {
+      .child-photo { width: 250px; height: 250px; }
+      .hero-image-container { height: 350px; }
+      .gp-list { columns: 1; }
+      .main-name { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-gradient-overlay"></div>
+  <div class="sparkle"></div>
+
+  <div id="coverPage" class="container text-center px-3">
+    <p class="celebration-type animate__animated animate__fadeIn">4th Birthday & Holy Baptism</p>
+    <h1 class="main-name animate__animated animate__zoomIn">Raven Fabros</h1>
+    <p class="mb-5 fs-5 opacity-75">You are cordially invited to witness this double milestone.</p>
+    
+    <div class="envelope-box animate__animated animate__bounceIn animate__delay-1s" id="openBtn">
+      <span style="font-size: 3rem;">📩</span>
+    </div>
+    <p class="mt-4 animate__animated animate__pulse animate__infinite">Click to open invitation</p>
+  </div>
+
+  <div id="invitationContent" class="container">
+    <div class="glass-card animate__animated animate__fadeInUp">
+      
+      <div class="hero-image-container">
+        <div style="position: absolute; width: 400px; height: 400px; border: 2px dashed var(--gold); border-radius: 50%; opacity: 0.5;"></div>
+        <img src="raven.jpg" alt="Raven Fabros" class="child-photo">
+      </div>
+
+      <div class="card-body text-center px-4">
+        <div class="double-tag mt-3">DOUBLE CELEBRATION</div>
+        <h2 class="event-title">Birthday & Baptism</h2>
+        
+        <p class="fst-italic text-muted px-lg-5 mb-5">
+          "Every good and perfect gift is from above. As we celebrate Raven's 4th year of life, we also welcome him into the family of God through the sacrament of Baptism."
+        </p>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-6">
+            <div class="info-card">
+              <span class="text-primary fw-bold"> THE DATE</span>
+              <h4 class="fw-bold mt-2">JANUARY 31, 2026</h4>
+              <p class="mb-0">Saturday</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="info-card">
+              <span class="text-primary fw-bold">📍 THE VENUE</span>
+              <h4 class="fw-bold mt-2">BARACBAC ESTE</h4>
+              <p class="mb-0">Balaoan, La Union</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gp-section shadow">
+          <h3 class="gp-title">Our Beloved Godparents</h3>
+          <ul class="gp-list px-3">
+            <li class="gp-name">✨ Ninang Princess Erika Fabros</li>
+            <li class="gp-name">✨ Ninang Janiela Marie Fabros</li>
+            <li class="gp-name">✨ Ninong Joe Oribio</li>
+            <li class="gp-name">✨ Ninang Lea Orallo</li>
+            <li class="gp-name">✨ Ninong Richard Ordinario</li>
+            <li class="gp-name">✨ Ninang Joy Raymundo</li>
+            <li class="gp-name">✨ Ninang Maribel Raymundo</li>
+            <li class="gp-name">✨ Ninang Anna mae lucina olveña </li>
+            <li class="gp-name">✨ Ninang Shane Bucago</li>
+            <li class="gp-name">✨ Ninong Criscon Areola</li>
+            <li class="gp-name">✨ Ninang Anjel olveña</li>
+            <li class="gp-name">✨ Ninong Larry Padre</li>
+            <li class="gp-name">✨ Ninang Kaye Vista Garcia</li>
+            <li class="gp-name">✨ Ninong Emmanuel Fabros</li>
+            <li class="gp-name">✨ Ninong Ricky Barcena</li>
+            <li class="gp-name">✨ Ninang Leslie Megan Acosta</li>
+             <li class="gp-name">✨ Ninang Marinel olveña ola</li>
+             <li class="gp-name">✨ Ninang MK Fabros</li>
+            
+          </ul>
+        </div>
+
+        <div class="py-5">
+          <button class="rsvp-btn" onclick="celebrate()">
+            CONFIRM ATTENDANCE
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    document.getElementById('openBtn').addEventListener('click', function() {
+      const cover = document.getElementById('coverPage');
+      cover.classList.add('animate__animated', 'animate__fadeOut');
+      
+      setTimeout(() => {
+        cover.style.display = 'none';
+        const inv = document.getElementById('invitationContent');
+        inv.style.display = 'block';
+        
+        // Grand Royal Confetti
+        var end = Date.now() + (2 * 1000);
+        var colors = ['#d4af37', '#002366', '#ffffff'];
+
+        (function frame() {
+          confetti({
+            particleCount: 2,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 },
+            colors: colors
+          });
+          confetti({
+            particleCount: 2,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 },
+            colors: colors
+          });
+
+          if (Date.now() < end) {
+            requestAnimationFrame(frame);
+          }
+        }());
+      }, 500);
+    });
+
+    function celebrate() {
+      confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.6 }
+      });
+      alert('Thank you! Your presence will make this celebration truly special.');
+    }
+  </script>
+</body>
+</html>
